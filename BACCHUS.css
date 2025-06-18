@@ -122,12 +122,12 @@ b{
 #bouton-offrande-court{
     /* margin: 5vh; */
     margin-left: 40%;
-    width: 10%;
+    width: 25%;
 } 
 
 #bouton-offrande-long{
     margin-left: 55%;
-    width: 10%;
+    width: 15%;
 } 
 
 input{
