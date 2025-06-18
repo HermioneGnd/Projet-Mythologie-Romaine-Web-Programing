@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: sans-serif;
-  background-image: url("photo\ copie.jpg");
+  background-image: url("visuel_ville_rome.jpeg");
   background-repeat: no-repeat;
   background-size: cover;
   /* background-position: 40dvh; */
@@ -62,6 +62,33 @@ body {
 
     }
 
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      border: 1px solid #ccc;
+      z-index: 1;
+      padding: 10px;
+    }
+
+    .dropdown-menu a {
+      padding: 12px 16px;
+      display: block;
+      text-decoration: none;
+      color: black;
+    } 
+
+    .dropdown-menu a:hover {
+        background-color: #f1f1f1;
+    }
+
+    #Ressource {
+      display: none;
+    }
+
+
     .main {
       height: 80vh;
       display: flex;
@@ -78,31 +105,72 @@ body {
       position: relative;
     }
 
-    .dot {
-      background-color: #e94725;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .button-group {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      position :relative ;
+    }
+/* Création d'une zone de survol plus étendue  & invisible */
+    .hitbox { 
+        position: relative;
+        width: 40px;  
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
     }
 
-    .dot:hover .affichage_bouton
-    {
-      display:block;
+    .round-button {
+        width: 20px;
+        height: 20px;
+        background-color: white;
+        border: 1px solid white;
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+        text-decoration: none;
+        transition: transform 0.2s ease, background-color 0.3s, border-color 0.3s;
     }
 
-    .affichage_bouton
-    {
-      width :auto ;
-      min-width :20px;
+    
+    .hitbox:hover .round-button {
+      border-color: #888;
+      background-color: #f0f0f0;
+      transform: scale(2); 
+      
 
-      height: auto;
-      min-height : 8px;
-
-      color : #e94725 ;
-      background-color :white;
-
-      border-radius : 5% ;
     }
+
+    /* Tooltip */
+    .hitbox::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 10;
+    }
+
+    .hitbox:hover::after {
+      opacity: 1;
+    }
+
+    /* #verspluton{
+
+
+    } */
+     
 
     .sidebar {
       width: 180px;
@@ -178,3 +246,4 @@ body {
       font-size: 22px;
       font-weight :bold;
     }
+
