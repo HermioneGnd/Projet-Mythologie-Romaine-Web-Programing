@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: sans-serif;
-  background-image: url("visuel_ville_rome.jpeg");
+  background-image: url("photo\ copie.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   /* background-position: 40dvh; */
@@ -17,6 +17,8 @@ body {
       padding: 10px;
       color :white ;
       font-weight :bold ;
+      position :relative;
+      z-index: 1;
     }
 
     .logo {
@@ -26,10 +28,55 @@ body {
       border-radius: 10px;
     }
 
+    
+    #Ressource {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 20px;
+      margin-top: 10px;
+      max-width: 600px;
+      width: 95%;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    
+    .ressource-container {
+      display: flex;
+      flex-direction: column; /* Une ressource par ligne */
+      gap: 12px;
+      position :relative;
+    }
+
+  
+    .text-block-inventaire{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 15px;
+      border: 2px solid white;
+      background-color: rgba(161, 239, 210, 0.3);
+    }
+
+    
+    .text-block-inventaire .round-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #a1efd2;
+      /* flex-shrink: 0; */
+    } 
+
+
     .text-blocks {
       display: flex;
       gap: 10px;
       margin-left: 10px;
+      flex-direction: row;
     }
 
     .text-block {
@@ -39,7 +86,9 @@ body {
       padding: 4px 8px;
       display: flex;
       align-items: center;
+      
       gap: 6px;
+      white-space :nowrap;
     }
 
     .text-block .round-icon {
@@ -59,19 +108,39 @@ body {
       margin-right: 20px;
       font-size :20px ;
       width : auto;
+      position :relative ;
+      z-index :2;
 
     }
 
-    .dropdown-menu {
+    /* .dropdown-menu {
       display: none;
-      position: absolute;
+      position: relative ;
+
       background-color: white;
       min-width: 200px;
       box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
       border: 1px solid #ccc;
       z-index: 1;
       padding: 10px;
-    }
+      z-index :1;
+    } */
+
+      .dropdown-menu {
+          display: none;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%); /* centrage parfait */
+          background-color: white;
+          padding: 20px;
+          border: 1px solid #ccc;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          z-index: 9999;
+          min-width: 200px;
+        }
+
 
     .dropdown-menu a {
       padding: 12px 16px;
@@ -125,7 +194,7 @@ body {
     .round-button {
         width: 20px;
         height: 20px;
-        background-color: white;
+        background-color : white ;
         border: 1px solid white;
         border-radius: 50%;
         display: inline-block;
@@ -133,6 +202,7 @@ body {
         text-decoration: none;
         transition: transform 0.2s ease, background-color 0.3s, border-color 0.3s;
     }
+
 
     
     .hitbox:hover .round-button {
@@ -166,10 +236,6 @@ body {
       opacity: 1;
     }
 
-    /* #verspluton{
-
-
-    } */
      
 
     .sidebar {
