@@ -172,39 +172,85 @@ body {
     }
 
     .main .center {
-      flex-grow: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 50px;
       position: relative;
+      width: 100%;
+      height: 100vh;
     }
 
-    .button-group {
-      display: flex;
-      gap: 20px;
-      padding: 20px;
-      position :relative ;
-    }
-    #verspluton {
-      margin-bottom: 7%;
-      margin-right: 10%;
-    }
+    
 
-    #verspluton:hover {
-      transform: scale(120%);
-    }
 
 /* Création d'une zone de survol plus étendue  & invisible */
     .hitbox { 
-        position: relative;
-        width: 40%;  
-        height: 40 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
+        position: absolute;
+        width: 18dvh;  
+        height: auto;
+        
     }
+
+    .hitbox:hover {
+      transform: scale(1.2);
+    }
+
+    #verspluton {
+          width: 18dvh;
+          bottom: 54dvh;
+          left: 50dvh;
+        }
+
+     #versmars {
+      width: 22dvh;
+      bottom: 68dvh;
+      left: 52dvh;
+    }
+
+    #versjunon {
+      width: 17dvh;
+      bottom: 59.5dvh;
+      left: 96.5dvh;
+    }
+
+
+      #versbacchus {
+      width: 18dvh;
+      bottom: 81.2dvh;
+      left: 41.1dvh;
+    }
+
+ 
+
+      #versneptune {
+      width: 18dvh;
+      bottom: 39dvh;
+      left: 110dvh;
+    }
+
+  
+
+      #versceres {
+      width: 27dvh;
+      bottom: 74.5dvh;
+      left: 77dvh;
+    }
+
+   
+
+      #versvulcain {
+      width: 10.5dvh;
+      bottom: 81dvh;
+      left: 60.5dvh;
+    }
+
+  
+      #verstyche {
+      width: 9dvh;
+      bottom: 66dvh;
+      left: 15dvh;
+    }
+
+  
+
+   
 
     .round-button {
         width: 20px;
