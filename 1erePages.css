@@ -31,25 +31,31 @@ body {
     
     #Ressource {
       display: none;
+      position: fixed; /* s'affiche par-dessus sans pousser les éléments */
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); /* centre parfaitement */
       background-color: rgba(255, 255, 255, 0.95);
-      padding: 15px;
+      padding: 20px;
       border: 2px solid #ccc;
       border-radius: 20px;
-      margin-top: 10px;
       max-width: 600px;
-      width: 95%;
-      max-height: 300px;
+      width: 90%;
+      max-height: 400px;
       overflow-y: auto;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      overflow: auto;
     }
 
-    
+
     .ressource-container {
-      display: flex;
-      flex-direction: column; /* Une ressource par ligne */
+      display: flex;  /* correction ici */
+      flex-direction: column;
       gap: 12px;
-      position :relative;
     }
+
+
 
   
     .text-block-inventaire{
@@ -59,7 +65,7 @@ body {
       padding: 6px 12px;
       border-radius: 15px;
       border: 2px solid white;
-      background-color: rgba(161, 239, 210, 0.3);
+      background-color: #BDDFA6;
     }
 
     
@@ -67,7 +73,7 @@ body {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background-color: #a1efd2;
+      background-color: lightgreen;
       /* flex-shrink: 0; */
     } 
 
@@ -127,19 +133,19 @@ body {
     } */
 
       .dropdown-menu {
-          display: none;
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%); /* centrage parfait */
-          background-color: white;
-          padding: 20px;
-          border: 1px solid #ccc;
-          border-radius: 12px;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-          z-index: 9999;
-          min-width: 200px;
-        }
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* centrage parfait */
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 9999;
+        min-width: 200px;
+      }
 
 
     .dropdown-menu a {
@@ -276,8 +282,8 @@ body {
 
     .sidebar .entry .round-icon {
       background-color: #a1efd2;
-      width: 18px;
-      height: 18px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
     }
 
@@ -312,4 +318,5 @@ body {
       font-size: 22px;
       font-weight :bold;
     }
+
 
