@@ -104,6 +104,13 @@ body {
       background-color: #a1efd2;
     }
 
+      .text-block .round-icon img {
+      max-width: 18px;
+      max-height :18px;
+
+      
+    }
+
     .inventory-button {
       background-color: #e94725;
       color: white;
