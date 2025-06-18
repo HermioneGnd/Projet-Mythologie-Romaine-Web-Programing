@@ -1,0 +1,500 @@
+
+// var pieces = 1000;
+// localStorage.setItem('pieces', '1000')
+// var boeuf = 16;
+// localStorage.setItem('boeuf', '16')
+// var bois = 100;
+// localStorage.setItem('bois', '100')
+// var cereales = 40;
+// localStorage.setItem('cereales', '40')
+// var oeufs = 200;
+// localStorage.setItem('oeufs', '200')
+// var raisin = 12;
+// localStorage.setItem('raisin', '12')
+// var olives = 15;
+// localStorage.setItem('olives', '15')
+// var encreSeche = 35;
+// localStorage.setItem('encreSeche', '35')
+// var algue = 300;
+// localStorage.setItem('algue', '300')
+// var perles = 4;
+// localStorage.setItem('perles', '4')
+// var blasons = 0;
+// localStorage.setItem('blasons', '0')
+// var marcassin = 1;
+// localStorage.setItem('marcassin', '1')
+// var charbon = 50;
+// localStorage.setItem('charbon', '50')
+// var fer = 46;
+// localStorage.setItem('fer', '46')
+// var pierresPrecieuses = 2;
+// localStorage.setItem('pierresPrecieuses', '2')
+// var marbre = 9;
+// localStorage.setItem('marbre', '9')
+// var vin = 27;
+// localStorage.setItem('vin', '27')
+// var poisson = 80;
+// localStorage.setItem('poisson', '80')
+
+let sante = 1;
+let education = 1;
+let combativite = 1;
+let agriculture = 1;
+let productionMiniere = 1;
+
+sante = JSON.parse(localStorage.getItem('sante')) || [];
+// BACCHUS
+education = JSON.parse(localStorage.getItem('education')) || [];
+// JUNON
+combativite = JSON.parse(localStorage.getItem('combativite')) || [];
+// PLUTON NEPTUNE MARS
+agriculture = JSON.parse(localStorage.getItem('agriculture')) || [];
+// CERES 
+productionMiniere = JSON.parse(localStorage.getItem('productionMiniere')) || [];
+// PLUTON VULCAIN 
+
+// 1/2 DE HASARD 
+
+
+
+
+
+
+// let reset = document.getElementById('reset')
+
+// if (reset){
+
+//   reset.addEventListener('click', function(e){
+//       localStorage.setItem('ressources', JSON.stringify([{
+//           nom : 'Pièces',
+//           valeur : 1000
+//         }, {
+//           nom : 'Boeuf',
+//           valeur : 16
+//         },{
+//           nom : 'Bois',
+//           valeur : 100
+//         }, {
+//           nom : 'Céréales',
+//           valeur : 40
+//         },{
+//           nom : 'Oeufs',
+//           valeur : 200
+//         },{
+//           nom : 'Raisin',
+//           valeur : 12
+//         },{
+//           nom : 'Olives',
+//           valeur : 15
+//         },{
+//           nom : 'Encre de Sèche',
+//           valeur : 35
+//         },{
+//           nom : 'Algues',
+//           valeur : 300
+//         },{
+//           nom : 'Perle',
+//           valeur : 4
+//         },{
+//           nom : 'Blasons',
+//           valeur : 0
+//         },{
+//           nom : 'Marcassins',
+//           valeur : 1
+//         },{
+//           nom : 'Charbon',
+//           valeur : 50
+//         },{
+//           nom : 'Fer',
+//           valeur : 46
+//         },{
+//           nom : 'Pierres Précieuses',
+//           valeur : 2
+//         },{
+//           nom : 'Marbre',
+//           valeur : 9
+//         },{
+//           nom : 'Vin',
+//           valeur : 27
+//         },{
+//           nom : 'Poissons',
+//           valeur : 80
+//         }]))
+//   })
+// }
+
+let ressources = [{
+  nom : 'Pièces',
+  valeur : 1000
+}, {
+  nom : 'Boeuf',
+  valeur : 16
+},{
+  nom : 'Bois',
+  valeur : 100
+}, {
+  nom : 'Céréales',
+  valeur : 40
+},{
+  nom : 'Oeufs',
+  valeur : 200
+},{
+  nom : 'Raisin',
+  valeur : 12
+},{
+  nom : 'Olives',
+  valeur : 15
+},{
+  nom : 'Encre de Sèche',
+  valeur : 35
+},{
+  nom : 'Algues',
+  valeur : 300
+},{
+  nom : 'Perle',
+  valeur : 4
+},{
+  nom : 'Blasons',
+  valeur : 0
+},{
+  nom : 'Marcassins',
+  valeur : 1
+},{
+  nom : 'Charbon',
+  valeur : 50
+},{
+  nom : 'Fer',
+  valeur : 46
+},{
+  nom : 'Pierres Précieuses',
+  valeur : 2
+},{
+  nom : 'Marbre',
+  valeur : 9
+},{
+  nom : 'Vin',
+  valeur : 27
+},{
+  nom : 'Poissons',
+  valeur : 80
+}];
+
+ressources = JSON.parse(localStorage.getItem('ressources')) || [];
+
+let boeuf = document.getElementById("boeuf") || [];
+boeuf.innerHTML = ressources[1].valeur + '/1';
+
+let poisson = document.getElementById("poisson") || [];
+poisson.innerHTML = ressources[17].valeur + '/3';
+
+let charbon = document.getElementById("charbon") || [];
+charbon.innerHTML = ressources[12].valeur + '/6';
+
+let vin = document.getElementById("vin") || [];
+vin.innerHTML = ressources[16].valeur + '/6';
+
+let raisin = document.getElementById("raisin") || [];
+raisin.innerHTML = ressources[5].valeur + '/2';
+
+let oeuf = document.getElementById("oeuf") || [];
+oeuf.innerHTML = ressources[4].valeur + '/10';
+
+// let priereLonguePluton = document.getElementById("bouton-offrande-long-pluton");
+
+// if (priereLonguePluton){
+//     priereLonguePluton.addEventListener('click', function(e) {
+//     let marbre = JSON.parse(localStorage.getItem('ressources')) || [];
+//     // let userToUpdate = marbre.find(marbre => marbre.name === 'marbre');
+//     // if (userToUpdate) {
+//     //     userToUpdate.valeur -= 100;
+//     marbre[15].valeur -= 100;
+//     localStorage.setItem('ressources', JSON.stringify(marbre));
+//     let marbres = JSON.parse(localStorage.getItem('ressources'));
+//     alert(marbres[15].valeur);
+//     // alert((localStorage.getItem('ressources', parse(ressources))).[14].valeur);
+//   });
+// }
+
+// let bacchus = document.getElementById("bouton-offrande-long-bacchus");
+
+// if (bacchus){
+//     bacchus.addEventListener('click', function(e) {
+//     let ressources = JSON.parse(localStorage.getItem('ressources'))
+//     alert(ressources[15].valeur);
+//       // if (ressources[0].valeur < 0 || ressources[1].valeur < 0){
+//       //     alert('Erreur: Pas assez de ressources')
+//       // }
+//       // else{
+//       //     chRessources(ressources);
+//       //     divConstruction.innerHTML += '<img src="peche.png" alt="peche">'; 
+//       // };
+//       e.preventDefault(); 
+//   });
+// }
+
+
+
+
+// OFFRANDES PAGE PLUTON
+window.onload = function () {
+  const menu = document.getElementById('menu');
+  const ressource = document.getElementById('Ressource');
+  const bouton = document.getElementById('.bouton');
+  const boutonRessourcePluton = document.querySelector('#bouton-offrande-long-pluton');
+  function toggle(el) {
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+
+
+if (bouton){
+  bouton.addEventListener('click', function(event) {
+    event.stopPropagation();
+    toggle(menu);
+    ressource.style.display='none'
+  });
+}
+
+if (boutonRessourcePluton){
+   boutonRessourcePluton.addEventListener('click', function(event) {
+    event.stopPropagation();
+    toggle(ressource);
+    menu.style.display='none'
+  });
+}
+  window.addEventListener('click', function(event) {
+    if (!menu.contains(event.target) && !bouton.contains(event.target)) {
+      menu.style.display = 'none';
+    }
+    if (!ressource.contains(event.target) && !boutonRessourcePluton.contains(event.target)) {
+      ressource.style.display = 'none';
+    }
+  });
+};
+
+let htmlBoeuf = document.getElementById('boeuf')
+let htmlPoisson = document.getElementById('poisson')
+let htmlCharbon = document.getElementById('charbon')
+
+let Boeuf = document.getElementsByClassName("Boeuf")
+let BoeufTexte = Boeuf[0].textContent.split(' ');
+let [boeufTotal, boeufMax] = htmlBoeuf.textContent.split('/').map(Number);
+maxb= 1
+
+let Poisson = document.getElementsByClassName("Poisson")
+let PoissonTexte = Poisson[0].textContent.split(' ');
+let [poissonTotal, poissonMax] = htmlPoisson.textContent.split('/').map(Number);
+maxp= 3
+
+let Charbon = document.getElementsByClassName("Charbon")
+let CharbonTexte = Charbon[0].textContent.split(' ');
+let [charbonTotal, charbonMax] = htmlCharbon.textContent.split('/').map(Number);
+maxc= 6
+
+
+let RessourcesPluton = [
+  {
+    nom: BoeufTexte[0],
+    total: boeufTotal,      
+    max: boeufMax   
+  },
+  {
+    nom: PoissonTexte[0],
+    total: poissonTotal,
+    max: poissonMax
+  },
+  {
+    nom: CharbonTexte[0],
+    total: charbonTotal,
+    max: charbonMax
+  }
+];
+
+
+function chRessources(ressources){
+    htmlBoeuf.innerHTML = `${ressources[0].total}/${ressources[0].max}`;
+    htmlPoisson.innerHTML = `${ressources[1].total}/${ressources[1].max}`;
+    htmlCharbon.innerHTML = `${ressources[2].total}/${ressources[2].max}`;
+}
+let boutonBoeuf = document.getElementById('bouton-boeuf')
+let boutonPoisson = document.getElementById('bouton-poisson')
+let boutonCharbon = document.getElementById('bouton-charbon')
+
+
+if (boutonBoeuf){
+  boutonBoeuf.addEventListener('click', function(e) {
+      if (RessourcesPluton[0].total > 0) {
+          let ressourcePluton = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesPluton[0].total -= 1;
+          ressourcePluton[1].valeur -= 1 
+          localStorage.setItem('ressources', JSON.stringify(ressourcePluton))
+          chRessources(RessourcesPluton);
+      } else {
+          alert('Erreur: Pas assez de Boeufs');
+      }
+      e.preventDefault();
+  });
+}
+
+if (boutonPoisson){
+  boutonPoisson.addEventListener('click', function(e) {
+      if (RessourcesPluton[1].total >= 3) {
+          let ressourcePluton = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesPluton[1].total -= 3;
+          ressourcePluton[17].valeur -= 3;
+          localStorage.setItem('ressources', JSON.stringify(ressourcePluton))
+          chRessources(RessourcesPluton);
+      } else {
+          alert('Erreur: Pas assez de Poissons');
+      }
+      e.preventDefault();
+  });
+}
+
+if (boutonCharbon){
+  boutonCharbon.addEventListener('click', function(e) {
+      if (RessourcesPluton[2].total >= 6) {
+          let ressourcePluton = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesPluton[2].total -= 6;
+          ressourcePluton[12].valeur -= 6;
+          localStorage.setItem('ressources', JSON.stringify(ressourcePluton))
+          chRessources(RessourcesPluton);
+      } else {
+          alert('Erreur: Pas assez de Charbon');
+      }
+      e.preventDefault();
+  });
+}
+
+
+// OFFRANDES PAGE BACCHUS
+
+window.onload = function () {
+  const menu = document.getElementById('menu');
+  const ressource = document.getElementById('Ressource');
+  const bouton = document.getElementById('.bouton');
+  const boutonRessourceBacchus = document.querySelector('#bouton-offrande-long-bacchus');
+  function toggle(el) {
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+
+
+if (bouton){
+  bouton.addEventListener('click', function(event) {
+    event.stopPropagation();
+    toggle(menu);
+    ressource.style.display='none'
+  });
+}
+
+if (boutonRessourceBacchus){
+   boutonRessourceBacchus.addEventListener('click', function(event) {
+    event.stopPropagation();
+    toggle(ressource);
+    menu.style.display='none'
+  });
+}
+  window.addEventListener('click', function(event) {
+    if (!menu.contains(event.target) && !bouton.contains(event.target)) {
+      menu.style.display = 'none';
+    }
+    if (!ressource.contains(event.target) && !boutonRessource.contains(event.target)) {
+      ressource.style.display = 'none';
+    }
+  });
+};
+
+let htmlvin = document.getElementById('vin')
+let htmlraisin = document.getElementById('raisin')
+let htmloeuf = document.getElementById('oeuf')
+
+let Vin = document.getElementsByClassName("Vin")
+let VinTexte = Vin[0].textContent.split(' ');
+let [vinTotal, vinMax] = htmlvin.textContent.split('/').map(Number);
+maxb= 1
+
+let Raisin = document.getElementsByClassName("Raisin")
+let RaisinTexte = Raisin[0].textContent.split(' ');
+let [raisinTotal, raisinMax] = htmlraisin.textContent.split('/').map(Number);
+maxp= 3
+
+let Oeuf = document.getElementsByClassName("Oeuf")
+let OeufTexte = Oeuf[0].textContent.split(' ');
+let [oeufTotal, oeufMax] = htmloeuf.textContent.split('/').map(Number);
+maxc= 6
+
+
+let RessourcesBacchus = [
+  {
+    nom: VinTexte[0],
+    total: vinTotal,      
+    max: vinMax 
+  },
+  {
+    nom: RaisinTexte[0],
+    total: raisinTotal,
+    max: raisinMax
+  },
+  {
+    nom: OeufTexte[0],
+    total: oeufTotal,
+    max: oeufMax
+  }
+];
+
+
+function chRessources(ressources){
+    htmlvin.innerHTML = `${ressources[0].total}/${ressources[0].max}`;
+    htmlraisin.innerHTML = `${ressources[1].total}/${ressources[1].max}`;
+    htmloeuf.innerHTML = `${ressources[2].total}/${ressources[2].max}`;
+}
+let boutonVin = document.getElementById('bouton-vin')
+let boutonRaisin = document.getElementById('bouton-raisin')
+let boutonOeuf = document.getElementById('bouton-oeuf')
+
+
+if (boutonVin){
+  boutonVin.addEventListener('click', function(e) {
+      if (RessourcesBacchus[0].total > 0) {
+          let ressourceBacchus = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesBacchus[0].total -= 1;
+          ressourceBacchus[16].valeur -= 1 
+          localStorage.setItem('ressources', JSON.stringify(ressourceBacchus))
+          chRessources(RessourcesBacchus);
+      } else {
+          alert('Erreur: Pas assez de Vin');
+      }
+      e.preventDefault();
+  });
+}
+
+if (boutonPoisson){
+  boutonPoisson.addEventListener('click', function(e) {
+      if (RessourcesPluton[1].total >= 3) {
+          let ressourcePluton = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesPluton[1].total -= 3;
+          ressourcePluton[17].valeur -= 3;
+          localStorage.setItem('ressources', JSON.stringify(ressourcePluton))
+          chRessources(RessourcesPluton);
+      } else {
+          alert('Erreur: Pas assez de Poissons');
+      }
+      e.preventDefault();
+  });
+}
+
+if (boutonCharbon){
+  boutonCharbon.addEventListener('click', function(e) {
+      if (RessourcesPluton[2].total >= 6) {
+          let ressourcePluton = JSON.parse(localStorage.getItem('ressources')) || [];
+          RessourcesPluton[2].total -= 6;
+          ressourcePluton[12].valeur -= 6;
+          localStorage.setItem('ressources', JSON.stringify(ressourcePluton))
+          chRessources(RessourcesPluton);
+      } else {
+          alert('Erreur: Pas assez de Charbon');
+      }
+      e.preventDefault();
+  });
+}
