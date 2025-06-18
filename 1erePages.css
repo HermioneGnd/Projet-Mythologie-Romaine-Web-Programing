@@ -186,6 +186,15 @@ body {
       padding: 20px;
       position :relative ;
     }
+
+ margin-bottom: 7%;
+      margin-right: 10%;
+    }
+
+    #verspluton:hover {
+      transform: scale(120%);
+    }
+
 /* Création d'une zone de survol plus étendue  & invisible */
     .hitbox { 
         position: relative;
