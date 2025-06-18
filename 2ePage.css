@@ -1,0 +1,274 @@
+@font-face {
+    font-family: Borisna;
+    src: url(borisna/Borisna.ttf);
+    font-family: Jacquard;
+    src: url(Jacquard_24/Jacquard24-Regular.ttf)
+}
+
+@media screen and (max-width: 800px) {
+  .left, .main, .right {
+    width: 100%; /* The width is 100%, when the viewport is 800px or smaller */
+  }
+}
+
+body{
+    background-image: url("fond temple.jpg");
+    background-repeat: no-repeat;
+    background-size: 100%;
+    margin: 0;
+    display: flex;
+    font-family: Borisna;
+    font-size: 35px;
+    /* position: absolute; */
+    width: 100%;
+    height: 100dvh;
+}
+
+#header{
+
+    height: 40vh;
+    font-size: medium;
+    text-align: center;
+    width: 5%;
+    display: flex;
+    position: absolute;
+    background-color: rgb(227, 162, 247);
+    margin-left: 94%;
+    margin-top: 2vh;
+}
+
+.dieu{
+    position: absolute;
+    /* background-color: aqua; */
+    margin-left: 3vh;
+    margin-top: 23vh;
+    width: 18%;
+    height: auto;
+    position: absolute;
+}
+
+#imgDieu{
+    height: 100%;
+    width: 100%;
+}
+
+#bannière-dieu{
+    position: relative;
+    /* display: auto; */
+    text-align: center;
+    vertical-align: middle;
+    width: 43%;
+    height: auto;
+    margin: 8%;
+    margin-left: 13vh;
+    margin-top: 63vh;
+}
+.banniere{
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+.NomDieu {
+  position: absolute;
+  font-family: Jacquard;
+  top: 2%;
+  left: 17%;
+  color: rgb(143, 25, 25);
+}
+
+.description{
+    font-family: Jacquard;
+    font-style: bold;
+    font-size: 2.7vh;
+    line-height: 2vh;
+    position: absolute;
+    top: 25%;
+    left: 23%;
+    transform: translate(-15%, 25%);
+    padding: 0%;
+}
+
+b{
+    color: rgb(115, 9, 9);
+}
+
+/* .button-offrande{
+    position: relative;
+    margin-bottom: 200px;
+    position: absolute;
+    margin-top: 50vh;
+    margin-left: 73vh;
+} */
+
+.bouton{
+    margin-top: 50vh;
+    width: 5%;
+    height: auto;
+}
+
+#bouton-offrande-court{
+    /* margin: 5vh; */
+    margin-left: 40%;
+} 
+
+#bouton-offrande-long{
+    margin-left: 55%;
+} 
+
+input{
+    width: 86px;
+    height: auto;
+    position: absolute;
+}
+
+img{
+    width: 100%;
+    height: auto;
+}
+
+#bouton-offrande-court:hover, #bouton-offrande-long:hover{
+    transform: scale(70%) 
+}
+
+button{
+    background-color: rgb(196, 86, 86);
+    height: 7vh;
+    width: 14vh;
+    border-radius: 50px;
+    font-family: Borisna;
+}
+
+#retour{
+    position: absolute;
+    display: flex;
+    margin-top: 2vh;
+    margin-left: 3%;
+    text-align: center;
+    line-height: 8vh;
+    padding-left: 6vh;
+}
+
+p{
+    position: fixed;
+    margin-bottom: 10vh;
+}
+
+/* .button-offrande{
+    position: relative;
+    margin-bottom: 200px;
+    position: absolute;
+    margin-top: 50vh;
+    margin-left: 73vh;
+} */
+
+.bouton{
+    width: 5%;
+    height: auto;
+}
+
+#bouton-offrande-court{
+    /* margin: 5vh; */
+    margin-left: 40%;
+    width: 7%;
+    height: auto;
+} 
+
+#bouton-offrande-long{
+    margin-left: 60%;
+    background: transparent;
+    border: none;
+    color: #007BFF;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 20px;
+} 
+
+input{
+    width: 86px;
+    height: auto;
+    position: absolute;
+}
+
+img{
+    width: 100%;
+    height: auto;
+}
+
+#bouton-offrande-court:hover, #bouton-offrande-long:hover{
+    transform: scale(70%) 
+}
+
+button{
+    background-color: rgb(196, 86, 86);
+    height: 7vh;
+    width: 14vh;
+    border-radius: 50px;
+    font-family: Borisna;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#retour{
+    position: absolute;
+    display: flex;
+    margin-top: 2vh;
+    margin-left: 3%;
+    text-align: center;
+    line-height: 8vh;
+    padding-left: 6vh;
+}
+
+.dropdown-menu {
+      display: none; /* caché par défaut */
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      border: 1px solid #ccc;
+      z-index: 1;
+}
+
+    /* Éléments du menu */
+.dropdown-menu a {
+      padding: 12px 16px;
+      display: block;
+      text-decoration: none;
+      color: black;
+}
+
+.dropdown-menu a:hover {
+      background-color: #f1f1f1;
+}
+/*
+.btn-ressource {
+  background: transparent;
+  border: none;
+  color: #007BFF;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 20px;
+}*/
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  border: 1px solid #ccc;
+  z-index: 1;
+  padding: 10px;
+}
+#Ressource {
+  display: none;
+  position: absolute;
+  right: 8vw; /* ou ajuster en pixels */
+  top: 20vh;  /* pour ajuster verticalement */
+  background-color: white;
+  padding: 10px;
+  border: 1px solid #ccc;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 2;
+}
