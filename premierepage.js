@@ -2,7 +2,7 @@ console.log("test");
 // === Variables globales ===
 let tempsEcoule = 0;
 let intervalId = null;
-
+//Initialisation du tableau des ressources qui centralisera toutes les transactions 
 const ressources = {
 
         boeufs :16,
@@ -23,7 +23,7 @@ const ressources = {
         algues :2,
         blason:0
 };
-
+//idem pour les compétences 
 const niv_competences ={
     niv_sante :5,
     niv_education :1,    
@@ -33,7 +33,8 @@ const niv_competences ={
     niv_piete:1
 
 }
-
+//Tableau associant les niveau de compétences au différentes ressources, associations approximatives 
+//Ainsi le niveau de argiculture influe sur le nombre de bois de boeufs et de cereales généres toutes les trois minutes 
 const competenceVersRessources = {
     niv_agriculture: ['bois', ,'boeufs','cereales'],
     niv_mines: ['fer', 'marbre','charbon'],
@@ -57,7 +58,7 @@ function chCompetences() {
 }
 
 
-
+//Idem pour les ressources 
 
 function chRessources() {
     for (const nom in ressources) {
@@ -69,7 +70,8 @@ function chRessources() {
 }
 
 
-// Applique un coefficient de compétence sur les ressources affectées
+// Applique un coefficient de compétence sur les ressources affectées, ex : bois associé a agriculture, a
+//lors pour chaque niveau pris par agriculture, bois gragne toutes les trois minutes la valeur de base + 10% fois le niveau -1
 function appliquerBonusCompetences(baseGain) {
     const gainAvecBonus = {};
 
@@ -102,7 +104,7 @@ function ajouterRessources(baseGain) {
 }
 
 
-// Ajoute des ressources dans le tableau et actualise 
+// Ajoute des ressources dans le tableau et actualise (pour les ressources des 3 minutes)
 function ajouterRessources3() {
     const base = {
         boeufs: 1,
@@ -112,7 +114,7 @@ function ajouterRessources3() {
     };
     ajouterRessources(base);
 }
-
+//Toutes les 5 minutes 
 function ajouterRessources5() {
     const base = {
         perles: 1,
