@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mystic-Mic/main</title>
   <link rel="stylesheet" href="page1css.css"/>
+  <script src="premierepage.js"></script>
   
 
 </head>
@@ -144,42 +145,43 @@
     </div>
     <button class="inventory-button">Inventaire</button>
     <div id="Ressource" class="dropdown-ressource">
-      <div class="text-blocks">
+      <div class="ressource-container">
+        
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 <!--Ici implanter une image d'icone d'or-->
           </div>
           <span >Pièces : <span id="pieces">1000</span></span>
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 <!--Ici implanter une image d'icone de bois-->
           </div>
           <span >Bois : <span id="bois">100</span></span>
         </div>
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Fer : <span id="fer">46</span></span>
         </div>
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Charbon  : <span id="charbon">50</span></span>
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 <!--Ici implanter une image d'icone de cereales-->
           </div>
           <span >Céréales : <span id="cereales">40</span></span>
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
@@ -187,68 +189,69 @@
           
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span >Boeufs : <span id="boeufs">16</span></span>
         </div>
-        <div class="text-block">
+        
+        <!-- <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span >Poissons : <span id="poissons">80</span></span>
         </div>
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span >Perles : <span id="perles">4</span></span>
-        </div>
+        </div> -->
 
-        <!-- <div class="text-block">
+        <!-- <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Gemmes : <span id="gemmes">2</span></span>
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Vin : <span id="vin">27</span></span>
         </div>
 
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Marbre : <span id="marbre">9</span></span>
         </div> -->
 
-        <!-- <div class="text-block">
+        <!-- <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Marcassins : <span id="marcassin">1</span></span>
 
         </div>
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Blason d'armées vaincues : <span id="blason">0</span></span>
           
         </div>
-        <div class="text-block">
+        <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
           <span> Algues : <span id="algue">2</span></span>
           
         </div>
-                <div class="text-block">
+                <div class="text-block-inventaire">
           <div class="round-icon">
                 
           </div>
@@ -265,17 +268,17 @@
     <div class="center">
       <div class="button-group">
             <div class="button-group">
-                <a href="PLUTON.html" class="hitbox"  id="verspluton" ata-tooltip="Aller à la page 1">
+                <a href="PLUTON.html" class="hitbox"  id="verspluton" ata-tooltip="Entrer dans le temple de Pluton">
                     <div class="round-button"></div>
                 </a>
-                <a href="page2.html" class="hitbox" data-tooltip="Aller à la page 2">
+                <a href="page2.html" class="hitbox" id="vers_page2" data-tooltip="Aller à la page 2">
                     <div class="round-button"></div>
                 </a>
-                <a href="page3.html" class="hitbox" data-tooltip="Aller à la page 3">
+                <a href="page3.html" class="hitbox" iddata-tooltip="Aller à la page 3">
                     <div class="round-button"></div>
                 </a>
             </div>
-      </div>
+      </div> 
 
       
 
@@ -285,7 +288,7 @@
         </div>
         <div class="text">
           <strong>Rome</strong><br/>
-          An: <span id="temps">-353</span> a.v. J.C
+          An: <span id="annee">353</span> a.v. J.C
         </div>
       </div>
     </div>
@@ -331,7 +334,7 @@
             <p class="niveaux"><span id="niv_mines">1</span></p>
         </div>
 
-        <div class="piété">
+        <div class="entry">
             <div class="round-icon">
                 <!--Insérer l'image d'une compétence ici-->
             </div>
@@ -340,6 +343,7 @@
         </div>
     </aside>
   </div>
-  <script src="premièrepage.js"></script>
+  
 </body>
 </html>
+
