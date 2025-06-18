@@ -29,10 +29,10 @@ body{
     height: 40vh;
     font-size: medium;
     text-align: center;
-    width: 5%;
+    width: 20%;
     display: flex;
     position: absolute;
-    background-color: rgb(227, 162, 247);
+    background-color:#dcdbbc;
     margin-left: 94%;
     margin-top: 2vh;
 }
@@ -264,11 +264,238 @@ button{
 #Ressource {
   display: none;
   position: absolute;
-  right: 8vw; /* ou ajuster en pixels */
-  top: 20vh;  /* pour ajuster verticalement */
-  background-color: white;
-  padding: 10px;
+  right: 8vw;
+  top: 20vh;
+  background-color: #dcdbbc;
+  padding: 15px;
   border: 1px solid #ccc;
+  border-radius: 8px;
   box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
   z-index: 2;
+  min-width: 220px;
+}
+#Ressource table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #78664e;
+}
+
+#Ressource th, #Ressource td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #dcdbbc;
+}
+
+#Ressource th {
+  background-color: #dcdbbc;
+  font-weight: bold;
+}
+
+#Ressource tr:hover {
+  background-color: #dcdbbc
+}
+#bouton-boeuf{
+    color: #78664e;
+}
+#bouton-poisson{
+    color: #78664e;
+}
+#bouton-charbon
+{
+    color: #78664e;
+}
+.captation {
+  font-weight: 800;
+  font-size: 25px !important;
+  color: #78664e;
+  text-align: center;
+  padding: 8px;
+}
+.sidebar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #dcdbbc;
+    border: 3px solid #fff;
+    border-radius: 25px;
+    padding: 20px;
+    width: 260px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
+
+.sidebar .entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f5f5f5;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 6px 10px;
+    color: #333;
+}
+
+.sidebar p {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12px;
+    color: #333;
+}
+
+.sidebar p {
+        font-family :'Comic Sans MS', cursive;
+        font-size : 12px ;
+        color : white ;
+}
+
+.sidebar .entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 4px;
+      border-radius: 15px;
+      border :solid white 2px ;
+}
+
+.sidebar .entry .round-icon {
+      background-color: #a1efd2;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+}
+
+.sidebar .entry .niveaux {
+      background-color: #a1efd2;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-weight: bold;
+      padding-left :5px;
+      align-items :center; 
+}
+
+.location {
+      position: absolute;
+      bottom: 15px;
+      left: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+}
+
+.location .portrait {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: #f5d58f;
+}
+
+.location .text {
+      font-size: 22px;
+      font-weight :bold;
+}
+
+.sidebar p {
+    font-family :'Comic Sans MS', cursive;
+    font-size : 12px ;
+    color : white ;
+ }
+
+.sidebar .entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px;
+    border-radius: 15px;
+    border :solid white 2px ;
+}
+
+.sidebar .entry .round-icon {
+    background-color: #a1efd2;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.sidebar .entry .niveaux {
+    background-color: #a1efd2;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-weight: bold;
+    padding-left :5px;
+    align-items :center; 
+}
+
+.location {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+     gap: 10px;
+}
+
+.location .portrait {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #f5d58f;
+}
+
+.location .text {
+    font-size: 22px;
+    font-weight :bold;
+}
+
+.main {
+    margin-right: 300px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding: 40px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.main .center {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+}
+.entry {
+  background-color: #f5f5f5;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.niveaux {
+  margin-left: 190px;
+}
+p{
+    width: 40%;
 }
