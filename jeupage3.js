@@ -39,6 +39,7 @@ window.onload = function () {
 
   parseRessource("Boeuf", "boeuf");
   parseRessource("Poisson", "poisson");
+  parseRessource("Charbon", "charbon");
   parseRessource("Encre", "encre");
   parseRessource("Marbre", "marbre");
   parseRessource("Cereale", "cereale");
@@ -76,34 +77,42 @@ window.onload = function () {
 
   setupButton('bouton-boeuf', 'Boeuf', 1);
   setupButton('bouton-poisson', 'Poisson', 3);
+  setupButton('bouton-charbon', 'Charbon', 3);
   setupButton('bouton-encre', 'Encre', 1);
   setupButton('bouton-marbre', 'Marbre', 1);
   setupButton('bouton-cereale', 'Cereale', 1);
   setupButton('bouton-olive', 'Olive', 1);
   setupButton('bouton-bouclier', 'Bouclier', 1);
 
-  // Compteur pour compétence
-  let boeufsDepenses = 0;
-  const boutonBoeuf = document.getElementById('bouton-boeuf');
+let productionMiniere = JSON.parse(localStorage.getItem('productionMiniere')) || 1;
+const nivMine = document.getElementById("niv_mines");
+if (nivMine) {
+  nivMine.textContent = `${productionMiniere}`;
+}
 
-  if (boutonBoeuf) {
-    boutonBoeuf.addEventListener('click', function () {
-      const boeuf = Ressources.find(r => r.nom === 'Boeuf');
-      if (boeuf && boeuf.total >= 1) {
-        boeufsDepenses += 3;
-        console.log("Bœufs dépensés :", boeufsDepenses);
+// Compteur pour compétence
+let boeufsDepenses = 0;
+const boutonBoeuf = document.getElementById('bouton-boeuf');
 
-        if (boeufsDepenses >= 6) {
-          if (typeof window.augmenterCompetence === 'function') {
-            window.augmenterCompetence();
-          } else {
-            console.warn("Fonction augmenterCompetence non définie");
-          }
-          boeufsDepenses = 0;
+if (boutonBoeuf) {
+  boutonBoeuf.addEventListener('click', function () {
+    const boeuf = Ressources.find(r => r.nom === 'Boeuf');
+    if (boeuf && boeuf.total >= 1) {
+      boeufsDepenses += 1;
+      console.log("Bœufs dépensés :", boeufsDepenses);
+
+      if (boeufsDepenses >= 6) {
+        productionMiniere += 1;
+        localStorage.setItem('productionMiniere', JSON.stringify(productionMiniere));
+        boeufsDepenses = 0;
+
+        if (nivMine) {
+          nivMine.textContent = `${productionMiniere}`;
         }
       }
-    });
-  }
+    }
+  });
+}
 
   chRessources(Ressources);
 };
