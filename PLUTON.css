@@ -105,6 +105,11 @@ b{
     color: rgb(115, 9, 9);
 }
 
+#reset{
+    position: absolute;
+    margin-left: 50%;
+}
+
 /* .button-offrande{
     position: relative;
     margin-bottom: 200px;
@@ -119,12 +124,12 @@ b{
     height: auto;
 }
 
-#bouton-offrande-court{
+#bouton-offrande-court-pluton{
     /* margin: 5vh; */
     margin-left: 40%;
 } 
 
-#bouton-offrande-long{
+#bouton-offrande-long-pluton{
     margin-left: 55%;
 } 
 
@@ -139,7 +144,7 @@ img{
     height: auto;
 }
 
-#bouton-offrande-court:hover, #bouton-offrande-long:hover{
+#bouton-offrande-court-pluton:hover, #bouton-offrande-long-pluton:hover{
     transform: scale(70%) 
 }
 
@@ -169,3 +174,56 @@ button{
 #offrande-long{
     position: absolute;
 }*/
+
+.dropdown-menu {
+      display: none; /* caché par défaut */
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      border: 1px solid #ccc;
+      z-index: 1;
+}
+
+    /* Éléments du menu */
+.dropdown-menu a {
+      padding: 12px 16px;
+      display: block;
+      text-decoration: none;
+      color: black;
+}
+
+.dropdown-menu a:hover {
+      background-color: #f1f1f1;
+}
+/*
+.btn-ressource {
+  background: transparent;
+  border: none;
+  color: #007BFF;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 20px;
+}*/
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  border: 1px solid #ccc;
+  z-index: 1;
+  padding: 10px;
+}
+#Ressource {
+  display: none;
+  position: absolute;
+  right: 8vw; /* ou ajuster en pixels */
+  top: 20vh;  /* pour ajuster verticalement */
+  background-color: white;
+  padding: 10px;
+  border: 1px solid #ccc;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 2;
+}
