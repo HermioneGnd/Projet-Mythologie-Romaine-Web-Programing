@@ -41,6 +41,9 @@ window.onload = function () {
   parseRessource("Poisson", "poisson");
   parseRessource("Encre", "encre");
   parseRessource("Marbre", "marbre");
+  parseRessource("Cereale", "cereale");
+  parseRessource("Olive", "olive");
+  parseRessource("Bouclier", "bouclier");
 
   console.log("Ressources initialisées :", Ressources);
 
@@ -75,6 +78,9 @@ window.onload = function () {
   setupButton('bouton-poisson', 'Poisson', 3);
   setupButton('bouton-encre', 'Encre', 1);
   setupButton('bouton-marbre', 'Marbre', 1);
+  setupButton('bouton-cereale', 'Cereale', 1);
+  setupButton('bouton-olive', 'Olive', 1);
+  setupButton('bouton-bouclier', 'Bouclier', 1);
 
   // Compteur pour compétence
   let boeufsDepenses = 0;
