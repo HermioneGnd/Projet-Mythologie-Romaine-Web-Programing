@@ -12,27 +12,77 @@
     <body>
         <main>
             <div class="button-offrande">
-                <a class="3ePage" href="3ePage.html">
-                <input type="image" src="table.png" alt="bouton offrande-court" id="bouton-offrande-court" class="bouton">
-                </a>
-                <input type="image" src="pierre.png" alt="bouton offrande-long" id="bouton-offrande-long" class="bouton">
+                 <input type="image" src="pierre.png" alt="bouton offrande-long" id="bouton-offrande-long" class="bouton">
+                <div id="Ressource" class="dropdown-ressource">
+                    <table>
+                        <caption class="captation"><strong>offrandes</strong></caption>
+                        <tr class="Encre"> 
+                            <td>
+                                <button id="bouton-encre" type="bouton">Encre:</button>
+                                <span id="encre">10/1</span>
+                            </td>
+                        </tr>
+                        <tr class="Marbre"> 
+                            <td>
+                                <button id="bouton-marbre" type="bouton">Marbre:</button>
+                                <span id='marbre'>9/1</span>
+                            </td>
+                        </tr>
+                        <tr class="Boeuf">
+                           <td>
+                                <button id="bouton-boeuf" type="bouton">Boeuf:</button>
+                                <span id='boeuf'>50/6</span>
+                            </td> 
+                        </tr> 
+                    </table>
+                </div>
+            </div>
             </div>
             <a href="1erePage.html">
             <button id="retour">Retour</button>
             </a>
-            <div id="header">
-                Menu Perso
+            <div class="sidebar">
+                <h2>Menu de Compétences</h2>
+            <div class="entry">
+                    <p>Santé</p>
+                    <p class="niveaux"><span id="niv_sante">5</span></p>
+            </div>
+            <div class="entry">
+                <p>Education</p>
+                <p class="niveaux"><span id="niv_education">1</span></p>
+            </div>
+
+            <div class="entry">
+                <p>Combativité</p>
+                <p class="niveaux"><span id="niv_combat">1</span></p>
+            </div>
+            <div class="entry">
+                <p>Agriculture</p>
+                <p class="niveaux"><span id="niv_agriculture">1</span></p>
+            </div>
+
+            <div class="entry">
+                <p>Production minière</p>
+                <p class="niveaux"><span id="niv_mines">1</span></p>
+            </div>
+
+            <div class="entry">
+                <p>Piété</p>
+                <p class="niveaux"><span id="niv_piete">1</span></p>
+            </div>
             </div>
             <div class="dieu">
                 <img src="junon.png" alt="dieu" id="imgDieu">
             </div>
-            <div id="bannière-dieu">
-                <img src="Bannière.png" alt="Bannière" class="banniere">
+             <div id="bannière-dieu">
+                <img src="descriptif.png" alt="Bannière" class="banniere">
+                <p>Competences & infos Dieu</p>
+            </div>
                 <h2 class="NomDieu">Junon</h2>
                 <p class="description">Reine des dieux, protège les mariages, les femmes et les pouvoirs royaux. Elle offre des points de <b>protection, de diplomatie et de légitimité.</b> Ses offrandes préférées sont l’encre, le marbre ou les bœufs sacrés.
 <em>À savoir</em> : Elle soutient <b>Mars</b>, son fils adoré, et honorer les deux renforce votre autorité.</p>
             </div>
         </main>
     </body> 
-    <script src="3ePagess.jv"></script>
+    <script src="jeupage3.js"></script>
 </html>

@@ -105,15 +105,12 @@ b{
     margin-top: 50vh;
     width: 5%;
     height: auto;
-}
-
-#bouton-offrande-court{
-    /* margin: 5vh; */
-    margin-left: 40%;
 } 
 
 #bouton-offrande-long{
-    margin-left: 55%;
+    align-items: center;
+    margin-left: 30%;
+    width: 400px;
 } 
 
 input{
@@ -127,8 +124,8 @@ img{
     height: auto;
 }
 
-#bouton-offrande-court:hover, #bouton-offrande-long:hover{
-    transform: scale(70%) 
+#bouton-offrande-long:hover{
+    transform: scale(100%) 
 }
 
 button{
@@ -167,15 +164,9 @@ p{
     height: auto;
 }
 
-#bouton-offrande-court{
-    /* margin: 5vh; */
-    margin-left: 40%;
-    width: 7%;
-    height: auto;
-} 
 
 #bouton-offrande-long{
-    margin-left: 60%;
+    margin-left: 45%;
     background: transparent;
     border: none;
     color: #007BFF;
@@ -264,7 +255,7 @@ button{
 #Ressource {
   display: none;
   position: absolute;
-  right: 8vw;
+  right: 30vw;
   top: 20vh;
   background-color: #dcdbbc;
   padding: 15px;

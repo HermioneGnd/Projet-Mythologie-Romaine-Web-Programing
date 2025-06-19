@@ -1,109 +1,103 @@
 console.log("test");
 
 window.onload = function () {
-  const menu = document.getElementById('menu');
+  // --- MENU DÉROULANT ---
   const ressource = document.getElementById('Ressource');
-  const bouton = document.querySelector('.bouton');
   const boutonRessource = document.querySelector('#bouton-offrande-long');
 
   function toggle(el) {
-    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    const isHidden = window.getComputedStyle(el).display === 'none';
+    el.style.display = isHidden ? 'block' : 'none';
   }
 
-  bouton.addEventListener('click', function(event) {
-    event.stopPropagation();
-    toggle(menu);
-    ressource.style.display='none'
-  });
-   boutonRessource.addEventListener('click', function(event) {
-    event.stopPropagation();
-    toggle(ressource);
-    menu.style.display='none'
-  });
+  if (ressource && boutonRessource) {
+    boutonRessource.addEventListener('click', function (event) {
+      event.stopPropagation();
+      toggle(ressource);
+    });
 
-  window.addEventListener('click', function(event) {
-    if (!menu.contains(event.target) && !bouton.contains(event.target)) {
-      menu.style.display = 'none';
-    }
-    if (!ressource.contains(event.target) && !boutonRessource.contains(event.target)) {
-      ressource.style.display = 'none';
-    }
-  });
+    window.addEventListener('click', function (event) {
+      if (!ressource.contains(event.target) && !boutonRessource.contains(event.target)) {
+        ressource.style.display = 'none';
+      }
+    });
+  }
+
+  // --- GESTION DES RESSOURCES ---
+  const Ressources = [];
+
+  function parseRessource(className, id) {
+    const classEl = document.getElementsByClassName(className);
+    const idEl = document.getElementById(id);
+
+    if (classEl.length === 0 || !idEl) return;
+
+    const nom = className;
+    const [total, max] = idEl.textContent.split('/').map(Number);
+    Ressources.push({ nom, total, max });
+  }
+
+  parseRessource("Boeuf", "boeuf");
+  parseRessource("Poisson", "poisson");
+  parseRessource("Encre", "encre");
+  parseRessource("Marbre", "marbre");
+
+  console.log("Ressources initialisées :", Ressources);
+
+  function chRessources(ressources) {
+    ressources.forEach(r => {
+      const el = document.getElementById(r.nom.toLowerCase());
+      if (el) {
+        el.textContent = `${r.total}/${r.max}`;
+        console.log(`Mis à jour ${r.nom}: ${r.total}/${r.max} dans #${r.nom.toLowerCase()}`);
+      } else {
+        console.warn(`Élément manquant pour ${r.nom}`);
+      }
+    });
+  }
+
+  function setupButton(id, nom, cout) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+      const ressource = Ressources.find(r => r.nom === nom);
+      if (ressource && ressource.total >= cout) {
+        ressource.total -= cout;
+        chRessources(Ressources);
+      } else {
+        alert(`Pas assez de ${nom}`);
+      }
+    });
+  }
+
+  setupButton('bouton-boeuf', 'Boeuf', 1);
+  setupButton('bouton-poisson', 'Poisson', 3);
+  setupButton('bouton-encre', 'Encre', 1);
+  setupButton('bouton-marbre', 'Marbre', 1);
+
+  // Compteur pour compétence
+  let boeufsDepenses = 0;
+  const boutonBoeuf = document.getElementById('bouton-boeuf');
+
+  if (boutonBoeuf) {
+    boutonBoeuf.addEventListener('click', function () {
+      const boeuf = Ressources.find(r => r.nom === 'Boeuf');
+      if (boeuf && boeuf.total >= 1) {
+        boeufsDepenses += 3;
+        console.log("Bœufs dépensés :", boeufsDepenses);
+
+        if (boeufsDepenses >= 6) {
+          if (typeof window.augmenterCompetence === 'function') {
+            window.augmenterCompetence();
+          } else {
+            console.warn("Fonction augmenterCompetence non définie");
+          }
+          boeufsDepenses = 0;
+        }
+      }
+    });
+  }
+
+  chRessources(Ressources);
 };
-let nbBoeuf = document.getElementById('boeuf')
-let nbPoisson = document.getElementById('poisson')
-let nbCharbon = document.getElementById('charbon') 
-
-let Boeuf = document.getElementsByClassName("Boeuf")
-let BoeufTexte = Boeuf[0].textContent.split(' ');
-let [boeufTotal, boeufMax] = nbBoeuf.textContent.split('/').map(Number);
-maxb= 1
-
-let Poisson = document.getElementsByClassName("Poisson")
-let PoissonTexte = Poisson[0].textContent.split(' ');
-let [poissonTotal, poissonMax] = nbPoisson.textContent.split('/').map(Number);
-maxp= 3
-
-let Charbon = document.getElementsByClassName("Charbon")
-let CharbonTexte = Charbon[0].textContent.split(' ');
-let [charbonTotal, charbonMax] = nbCharbon.textContent.split('/').map(Number);
-maxc= 6
-
-
-let Ressources = [
-  {
-    nom: BoeufTexte[0],
-    total: boeufTotal,      
-    max: boeufMax   
-  },
-  {
-    nom: PoissonTexte[0],
-    total: poissonTotal,
-    max: poissonMax
-  },
-  {
-    nom: CharbonTexte[0],
-    total: charbonTotal,
-    max: charbonMax
-  }
-];
-
-
-function chRessources(ressources){
-    nbBoeuf.innerHTML = `${ressources[0].total}/${ressources[0].max}`;
-    nbPoisson.innerHTML = `${ressources[1].total}/${ressources[1].max}`;
-    nbCharbon.innerHTML = `${ressources[2].total}/${ressources[2].max}`;
-}
-let boutonBoeuf = document.getElementById('bouton-boeuf')
-let boutonPoisson = document.getElementById('bouton-poisson')
-let boutonCharbon = document.getElementById('bouton-charbon')
-
-boutonBoeuf.addEventListener('click', function(e) {
-    if (Ressources[0].total > 0) {
-        Ressources[0].total -= 1;
-        chRessources(Ressources);
-    } else {
-        alert('Erreur: Pas assez de Boeufs');
-    }
-    e.preventDefault();
-});
-
-boutonPoisson.addEventListener('click', function(e) {
-    if (Ressources[1].total >= 3) {
-        Ressources[1].total -= 3;
-        chRessources(Ressources);
-    } else {
-        alert('Erreur: Pas assez de Poissons');
-    }
-    e.preventDefault();
-});
-
-boutonCharbon.addEventListener('click', function(e) {
-    if (Ressources[2].total >= 6) {
-        Ressources[2].total -= 6;
-        chRessources(Ressources);
-    } else {
-        alert('Erreur: Pas assez de Charbon');
-    }
-    e.preventDefault();
-});
