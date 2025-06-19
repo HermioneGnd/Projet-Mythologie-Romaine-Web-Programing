@@ -1,3 +1,88 @@
+let reset = document.getElementById('reset')
+
+if (reset){
+
+  reset.addEventListener('click', function(e){
+      localStorage.setItem('ressources', JSON.stringify([{
+          nom : 'Pièces',
+          valeur : 1000
+        }, {
+          nom : 'Boeuf',
+          valeur : 16
+        },{
+          nom : 'Bois',
+          valeur : 100
+        }, {
+          nom : 'Céréales',
+          valeur : 40
+        },{
+          nom : 'Oeufs',
+          valeur : 200
+        },{
+          nom : 'Raisin',
+          valeur : 12
+        },{
+          nom : 'Olives',
+          valeur : 15
+        },{
+          nom : 'Encre de Sèche',
+          valeur : 35
+        },{
+          nom : 'Algues',
+          valeur : 300
+        },{
+          nom : 'Perle',
+          valeur : 4
+        },{
+          nom : 'Blasons',
+          valeur : 0
+        },{
+          nom : 'Marcassins',
+          valeur : 1
+        },{
+          nom : 'Charbon',
+          valeur : 50
+        },{
+          nom : 'Fer',
+          valeur : 46
+        },{
+          nom : 'Pierres Précieuses',
+          valeur : 2
+        },{
+          nom : 'Marbre',
+          valeur : 9
+        },{
+          nom : 'Vin',
+          valeur : 27
+        },{
+          nom : 'Poissons',
+          valeur : 80
+        }]))
+  })
+}
+
+let sante = 1;
+let education = 1;
+let combativite = 1;
+let agriculture = 1;
+let productionMiniere = 1;
+
+
+
+sante = JSON.parse(localStorage.getItem('sante')) || 1;
+// BACCHUS
+education = JSON.parse(localStorage.getItem('education')) || 1;
+// JUNON
+combativite = JSON.parse(localStorage.getItem('combativite')) || 1;
+// PLUTON NEPTUNE MARS
+agriculture = JSON.parse(localStorage.getItem('agriculture')) || 1;
+// CERES 
+productionMiniere = JSON.parse(localStorage.getItem('productionMiniere')) || 1;
+// PLUTON VULCAIN 
+
+
+
+// === INITIALISATION DES RESSOURCES ===
 const ressourcesDefault = [
   { nom: 'Pièces', valeur: 1000 },
   { nom: 'Boeuf', valeur: 16 },
@@ -70,9 +155,44 @@ function initPluton() {
           alert(`Erreur: Pas assez de ${ressources[index].nom}`);
         }
       });
+
+      
     }
   });
-}
+  
+  // let productionMiniere = JSON.parse(localStorage.getItem('productionMiniere')) || 1;
+  const nivMine = document.getElementById("niv_mines");
+  alert(nivMine);
+  if (nivMine) {
+    nivMine.textContent = `${productionMiniere}`;
+  }
+
+  // Compteur pour compétence
+  let boeufsDepenses = 0;
+  const boutonBoeuf = document.getElementById('bouton-boeuf');
+
+  if (boutonBoeuf) {
+    boutonBoeuf.addEventListener('click', function () {
+      // const boeuf = 'Boeuf';
+      // if (boeuf && boeuf.total >= 1) {
+        boeufsDepenses += 1;
+        console.log("Bœufs dépensés :", boeufsDepenses);
+
+        if (boeufsDepenses >= 2) {
+          productionMiniere += 1;
+          nivMine.innerHTML = `${productionMiniere}`;
+          localStorage.setItem('productionMiniere', JSON.stringify(productionMiniere));
+          boeufsDepenses = 0;
+
+          if (nivMine) {
+            nivMine.textContent = `${productionMiniere}`;
+          }
+        }
+        
+      
+    });
+  }
+};
 
 // === OFFRANDES - BACCHUS ===
 function initBacchus() {
@@ -235,7 +355,7 @@ function initMars() {
 }
 
 // === OFFRANDES - Neptune ===
-function initMars() {
+function initNeptune() {
   const data = [
     { id: "poisson", index: 17, max: 5 },
     { id: "algue", index: 8, max: 12 },
